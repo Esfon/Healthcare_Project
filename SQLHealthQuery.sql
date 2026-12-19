@@ -161,7 +161,7 @@ INNER JOIN ProperCase AS p
 WHERE p.Position = LEN(p.Patient_Name)
 OPTION (MAXRECURSION 0);
 
--- 5. Removing rows with Phd, Dds and MD after patient last name
+-- 5. Removing rows with Phd, Dds and MD for Patient Name and Doctor columns
 Delete From Healthcare
 Where Patient_Name Like '%Phd%';
 
@@ -171,7 +171,17 @@ Where Patient_Name Like '%Dds%';
 Delete From Healthcare
 Where Patient_Name Like '%MD%';
 
+Delete From Healthcare
+Where Doctor Like '%Phd%';
+
+Delete From Healthcare
+Where Doctor Like '%Dds%';
+
+Delete From Healthcare
+Where Doctor Like '%MD%';
+
 -- 6. Removing duplicates
+--- Removing duplicates
 With HealthCTE As (
 	Select *, ROW_NUMBER()
           Over (Partition by
@@ -192,4 +202,4 @@ Alter Column Billing_Amount Decimal(10, 2);
 --- Final checking and verification
 Select *
 From Healthcare
-Order by Patient_Name
+Order by Patient_Name;
