@@ -172,7 +172,6 @@ Delete From Healthcare
 Where Patient_Name Like '%MD%';
 
 -- 6. Removing duplicates
---- Removing duplicates
 With HealthCTE As (
 	Select *, ROW_NUMBER()
           Over (Partition by
